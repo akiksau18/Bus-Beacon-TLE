@@ -229,7 +229,7 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
         .bindPopup(
           `<div style="font-size:12px;line-height:1.45;">
             <strong style="color:#22d3ee;">${selectedBus.busNumber} • ${selectedBus.category}</strong><br/>
-            <span>Reg: ${selectedBus.vehicleReg}</span><br/>
+            <span>${selectedBus.vehicleReg ?? 'WBTC Registered Route'}</span><br/>
             <span style="color:#94a3b8;">Next: ${selectedBus.nextStop.name}</span><br/>
             <span style="color:#34d399;font-size:10px;">Simulated GPS Telemetry</span>
           </div>`
@@ -342,7 +342,7 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
               </span>
               <span className="flex items-center gap-1 border-l border-slate-700/80 pl-3 text-[11px] text-slate-400">
                 <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" />
-                {selectedBus.vehicleReg}
+                {selectedBus.vehicleReg ?? 'WBTC Official'}
               </span>
             </div>
           </div>

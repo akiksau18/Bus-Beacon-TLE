@@ -24,10 +24,10 @@ interface HeroSectionProps {
 }
 
 const PRESET_CORRIDORS = [
-  { label: 'Howrah → Jadavpur 8B', src: 'howrah', dst: 'jadavpur' },
-  { label: 'Esplanade → Sector V', src: 'esplanade', dst: 'sector-v' },
-  { label: 'Airport → Gariahat', src: 'airport', dst: 'gariahat' },
-  { label: 'Park Street → Ruby', src: 'park-street', dst: 'ruby' },
+  { label: 'Howrah → Jadavpur (8B)', src: 'howrah-station', dst: 'jadavpur' },
+  { label: 'Esplanade → SDF / Sector V', src: 'esplanade', dst: 'sdf' },
+  { label: 'Howrah → Airport Gate 1', src: 'howrah-station', dst: 'airport-gate-1' },
+  { label: 'Parnasree → Esplanade', src: 'parnasree', dst: 'esplanade' },
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({

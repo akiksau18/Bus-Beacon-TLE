@@ -25,19 +25,19 @@ import { Footer } from './components/Footer';
 const INITIAL_NOTIFICATIONS: TransitNotification[] = [
   {
     id: 'notif-1',
-    title: 'AC-12 Approaching Esplanade',
+    title: 'WBTC Route Register Loaded',
     message:
-      'Simulated GPS: Bus AC-12 (WB-05-E-4821) is 4 mins from Esplanade Hub with 34% occupancy.',
+      'Official WBTC intra-city routes (AC-1, AC-2, AC-4, AC-5, AC-12, AC-12D, AC-39, AC-40, E-1, E-4, S-2) active.',
     timestamp: 'Just now',
-    type: 'arrival',
+    type: 'system',
     read: false,
   },
   {
     id: 'notif-2',
-    title: 'EM Bypass Corridor Clear',
+    title: 'Simulated GPS Telemetry',
     message:
-      'Simulated traffic telemetry shows smooth flow between Ruby Crossing and Salt Lake Sector V.',
-    timestamp: '3 mins ago',
+      'Live bus positions on the map are simulated along OSM-verified Kolkata stop coordinates.',
+    timestamp: '1 min ago',
     type: 'route',
     read: false,
   },
@@ -46,7 +46,7 @@ const INITIAL_NOTIFICATIONS: TransitNotification[] = [
     title: 'Smart Beacon Armed',
     message:
       'Destination proximity alert is ready. Watching ordered stop sequence.',
-    timestamp: '8 mins ago',
+    timestamp: '5 mins ago',
     type: 'system',
     read: true,
   },
@@ -54,7 +54,7 @@ const INITIAL_NOTIFICATIONS: TransitNotification[] = [
 
 export function App() {
   const [stops, setStops] = useState<BusStop[]>(KOLKATA_STOPS);
-  const [sourceId, setSourceId] = useState<string>('howrah');
+  const [sourceId, setSourceId] = useState<string>('howrah-station');
   const [destinationId, setDestinationId] = useState<string>('jadavpur');
   const [tick, setTick] = useState<number>(0);
   const [isSimPaused, setIsSimPaused] = useState<boolean>(false);
@@ -237,9 +237,14 @@ export function App() {
   const hasTriggeredForCurrentJourney =
     currentJourneyKey !== null && triggeredJourneyKey === currentJourneyKey;
 
-  const sourceStop = STOP_BY_ID[sourceId] ?? stops[0] ?? KOLKATA_STOPS[0];
+  const stopById = useMemo(
+    () => Object.fromEntries(stops.map((s) => [s.id, s])),
+    [stops]
+  );
+
+  const sourceStop = stopById[sourceId] ?? STOP_BY_ID[sourceId] ?? stops[0] ?? KOLKATA_STOPS[0];
   const destinationStop =
-    STOP_BY_ID[destinationId] ?? stops[7] ?? KOLKATA_STOPS[7];
+    stopById[destinationId] ?? STOP_BY_ID[destinationId] ?? stops[1] ?? KOLKATA_STOPS[1];
 
   const unreadCount = useMemo(
     () => notifications.filter((n) => !n.read).length,

@@ -1,6 +1,6 @@
 export type OccupancyLevel = 'Low' | 'Moderate' | 'High';
 
-export type BusCategory = 'AC Electric' | 'AC Volvo' | 'Express';
+export type BusCategory = string;
 
 export interface BusStop {
   id: string;
@@ -8,6 +8,8 @@ export interface BusStop {
   shortName: string;
   area: string;
   coords: [number, number]; // [lat, lng]
+  coordsVerified?: boolean;
+  coordSource?: string;
 }
 
 export interface BusRoute {
@@ -16,18 +18,26 @@ export interface BusRoute {
   name: string;
   category: BusCategory;
   operator: string;
-  fareInr: number;
+  originTerminal?: string;
+  destinationTerminal?: string;
+  direction?: string;
+  depot?: string;
+  operatingStatus?: string;
+  liveStatusVerified?: boolean;
+  sourceUrl?: string;
+  verifiedDate?: string;
+  fareInr: number | null;
   stopIds: string[];
   /** Simulated progress along the route from 0 to 1 */
   initialProgress: number;
   /** Speed in progress-units per tick */
   speedPerTick: number;
-  occupancy: OccupancyLevel;
-  occupancyPercent: number;
+  occupancy: OccupancyLevel | null;
+  occupancyPercent: number | null;
   /** Base ETA in minutes to reach the first matching stop */
   baseEtaMinutes: number;
   nextHeadwayMinutes: number;
-  vehicleReg: string;
+  vehicleReg: string | null;
 }
 
 export interface MatchedBus extends BusRoute {
@@ -51,6 +61,7 @@ export interface MatchedBus extends BusRoute {
   journeyProgressPercent: number;
   hasDepartedPrecedingStop: boolean;
   hasReachedDestination: boolean;
+  gpsMode?: string;
 }
 
 export interface TransitNotification {

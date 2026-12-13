@@ -87,20 +87,20 @@ export const BusResults: React.FC<BusResultsProps> = ({
             such as Howrah → Jadavpur 8B, Esplanade → Sector V, or Airport →
             Gariahat.
           </p>
-          <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5">
             <button
               type="button"
-              onClick={() => onQuickPreset('howrah', 'jadavpur')}
+              onClick={() => onQuickPreset('howrah-station', 'jadavpur')}
               className="rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-300 transition-colors hover:bg-cyan-500/25"
             >
-              Load Howrah → Jadavpur 8B
+              Load Howrah → Jadavpur (8B)
             </button>
             <button
               type="button"
-              onClick={() => onQuickPreset('esplanade', 'sector-v')}
+              onClick={() => onQuickPreset('esplanade', 'sdf')}
               className="rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-cyan-400/40"
             >
-              Load Esplanade → Sector V
+              Load Esplanade → SDF / Sector V
             </button>
           </div>
         </div>
@@ -108,7 +108,6 @@ export const BusResults: React.FC<BusResultsProps> = ({
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {buses.map((bus, index) => {
             const isSelected = bus.id === selectedBusId;
-            const occ = OCCUPANCY_STYLES[bus.occupancy];
 
             return (
               <motion.button
@@ -178,34 +177,61 @@ export const BusResults: React.FC<BusResultsProps> = ({
                       </strong>
                     </span>
                     <span className="flex items-center font-mono text-slate-200">
-                      <IndianRupee className="h-3 w-3 text-cyan-400" />
-                      {bus.fareInr}
+                      {bus.fareInr !== null ? (
+                        <>
+                          <IndianRupee className="h-3 w-3 text-cyan-400" />
+                          {bus.fareInr}
+                        </>
+                      ) : (
+                        <span className="text-[11px] text-slate-400">
+                          WBTC Official
+                        </span>
+                      )}
                     </span>
                   </div>
                 </div>
 
                 {/* Bottom: Occupancy */}
                 <div className="w-full">
-                  <div className="mb-1.5 flex items-center justify-between text-xs">
-                    <span className="flex items-center gap-1.5 text-slate-300">
-                      <Users className="h-3.5 w-3.5 text-cyan-400" />
-                      Occupancy:{' '}
-                      <strong className="text-white">
-                        {bus.occupancyPercent}%
-                      </strong>
-                    </span>
-                    <span
-                      className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${occ.badge}`}
-                    >
-                      {bus.occupancy} • {occ.label}
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-                    <div
-                      className={`h-full rounded-full transition-all duration-500 ${occ.bar}`}
-                      style={{ width: `${bus.occupancyPercent}%` }}
-                    />
-                  </div>
+                  {bus.occupancy && bus.occupancyPercent !== null ? (
+                    <>
+                      <div className="mb-1.5 flex items-center justify-between text-xs">
+                        <span className="flex items-center gap-1.5 text-slate-300">
+                          <Users className="h-3.5 w-3.5 text-cyan-400" />
+                          Occupancy:{' '}
+                          <strong className="text-white">
+                            {bus.occupancyPercent}%
+                          </strong>
+                        </span>
+                        <span
+                          className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                            OCCUPANCY_STYLES[bus.occupancy].badge
+                          }`}
+                        >
+                          {bus.occupancy} •{' '}
+                          {OCCUPANCY_STYLES[bus.occupancy].label}
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${
+                            OCCUPANCY_STYLES[bus.occupancy].bar
+                          }`}
+                          style={{ width: `${bus.occupancyPercent}%` }}
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="flex items-center gap-1.5 text-slate-400">
+                        <Users className="h-3.5 w-3.5 text-slate-500" />
+                        Occupancy
+                      </span>
+                      <span className="rounded-full border border-slate-700/80 bg-slate-900/70 px-2.5 py-0.5 text-[10px] font-medium text-slate-400">
+                        Unverified (No Live Feed)
+                      </span>
+                    </div>
+                  )}
 
                   {isSelected && (
                     <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-cyan-300">

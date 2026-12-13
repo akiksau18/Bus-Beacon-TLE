@@ -2,103 +2,665 @@ import type { BusRoute, BusStop, MatchedBus } from '../types/transit';
 
 export const KOLKATA_STOPS: BusStop[] = [
   {
-    id: 'howrah',
-    name: 'Howrah Station',
-    shortName: 'Howrah',
-    area: 'Central Rail Terminal',
-    coords: [22.5839, 88.3426],
+    "id": "howrah-station",
+    "name": "Howrah Station",
+    "shortName": "Howrah",
+    "area": "Central Rail Terminal",
+    "coords": [
+      22.583048,
+      88.340728
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'esplanade',
-    name: 'Esplanade (Dharmatala)',
-    shortName: 'Esplanade',
-    area: 'Central Metro & Bus Hub',
-    coords: [22.5649, 88.3516],
+    "id": "howrah-maidan",
+    "name": "Howrah Maidan",
+    "shortName": "Howrah Maidan",
+    "area": "Howrah Terminus",
+    "coords": [
+      22.583874,
+      88.334025
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'park-street',
-    name: 'Park Street Crossing',
-    shortName: 'Park Street',
-    area: 'Central Business District',
-    coords: [22.5551, 88.3517],
+    "id": "howrah-bridge-east",
+    "name": "Howrah Bridge East",
+    "shortName": "Howrah Bridge",
+    "area": "River Crossing East",
+    "coords": [
+      22.585053,
+      88.346976
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'rabindra-sadan',
-    name: 'Rabindra Sadan',
-    shortName: 'Rabindra Sadan',
-    area: 'Cultural & Metro Corridor',
-    coords: [22.5416, 88.3474],
+    "id": "bbd-bag",
+    "name": "B.B.D. Bag (Dalhousie)",
+    "shortName": "B.B.D. Bag",
+    "area": "Central Administrative Hub",
+    "coords": [
+      22.57404,
+      88.347755
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'hazra',
-    name: 'Hazra More',
-    shortName: 'Hazra',
-    area: 'South Kolkata Junction',
-    coords: [22.5245, 88.3461],
+    "id": "esplanade",
+    "name": "Esplanade (Dharmatala)",
+    "shortName": "Esplanade",
+    "area": "Central Transit Hub",
+    "coords": [
+      22.563292,
+      88.350357
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'rashbehari',
-    name: 'Rashbehari Avenue',
-    shortName: 'Rashbehari',
-    area: 'Kalighat / Lake Market',
-    coords: [22.5174, 88.3468],
+    "id": "park-street",
+    "name": "Park Street",
+    "shortName": "Park Street",
+    "area": "Central Kolkata",
+    "coords": [
+      22.555159,
+      88.350117
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'gariahat',
-    name: 'Gariahat Crossing',
-    shortName: 'Gariahat',
-    area: 'South Commercial Hub',
-    coords: [22.5194, 88.3653],
+    "id": "rabindra-sadan",
+    "name": "Rabindra Sadan",
+    "shortName": "Rabindra Sadan",
+    "area": "Cultural & Metro Corridor",
+    "coords": [
+      22.54149,
+      88.347349
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'jadavpur',
-    name: 'Jadavpur 8B Bus Stand',
-    shortName: 'Jadavpur 8B',
-    area: 'University & South Terminal',
-    coords: [22.4955, 88.3698],
+    "id": "exide",
+    "name": "Exide Crossing",
+    "shortName": "Exide",
+    "area": "Chowringhee / AJC Bose Rd",
+    "coords": [
+      22.542611,
+      88.347891
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'sealdah',
-    name: 'Sealdah Station',
-    shortName: 'Sealdah',
-    area: 'Eastern Rail Terminal',
-    coords: [22.5677, 88.3705],
+    "id": "elgin",
+    "name": "Elgin Road",
+    "shortName": "Elgin",
+    "area": "Bhowanipore",
+    "coords": [
+      22.537803,
+      88.351573
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'ultadanga',
-    name: 'Ultadanga Hudco More',
-    shortName: 'Ultadanga',
-    area: 'VIP Road Gateway',
-    coords: [22.5936, 88.3886],
+    "id": "hazra",
+    "name": "Hazra More",
+    "shortName": "Hazra",
+    "area": "South Kolkata Junction",
+    "coords": [
+      22.522723,
+      88.349924
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'sector-v',
-    name: 'Salt Lake Sector V (Wipro)',
-    shortName: 'Sector V',
-    area: 'IT & Tech Park',
-    coords: [22.5735, 88.4331],
+    "id": "rashbehari",
+    "name": "Rashbehari Avenue",
+    "shortName": "Rashbehari",
+    "area": "South Kolkata Corridor",
+    "coords": [
+      22.521221,
+      88.370305
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'biswa-bangla',
-    name: 'Biswa Bangla Gate',
-    shortName: 'New Town',
-    area: 'Smart City Corridor',
-    coords: [22.5799, 88.4599],
+    "id": "tollygunge-phari",
+    "name": "Tollygunge Phari",
+    "shortName": "Tollygunge Phari",
+    "area": "Tollygunge",
+    "coords": [
+      22.498636,
+      88.345391
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'ruby',
-    name: 'Ruby Hospital Crossing',
-    shortName: 'Ruby Crossing',
-    area: 'EM Bypass Junction',
-    coords: [22.5137, 88.4018],
+    "id": "tollygunge-tram-depot",
+    "name": "Tollygunge Tram Depot",
+    "shortName": "Tollygunge Depot",
+    "area": "WBTC Tram Depot",
+    "coords": [
+      22.493976,
+      88.346172
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
   {
-    id: 'airport',
-    name: 'Kolkata Airport (Gate 1)',
-    shortName: 'Airport Gate 1',
-    area: 'NSCBI International',
-    coords: [22.642, 88.4366],
+    "id": "kudghat",
+    "name": "Kudghat (Kundghat)",
+    "shortName": "Kudghat",
+    "area": "South Kolkata Terminal",
+    "coords": [
+      22.481371,
+      88.345816
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
   },
+  {
+    "id": "jadavpur-ps",
+    "name": "Jadavpur P.S.",
+    "shortName": "Jadavpur P.S.",
+    "area": "Jadavpur",
+    "coords": [
+      22.502768,
+      88.367729
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "jadavpur",
+    "name": "Jadavpur (8B)",
+    "shortName": "Jadavpur",
+    "area": "Jadavpur Terminal",
+    "coords": [
+      22.495654,
+      88.370612
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "prince-anwar-shah",
+    "name": "Prince Anwar Shah Road",
+    "shortName": "P.A. Shah Rd",
+    "area": "South City Corridor",
+    "coords": [
+      22.502175,
+      88.36249
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "dhakuria",
+    "name": "Dhakuria",
+    "shortName": "Dhakuria",
+    "area": "South Kolkata",
+    "coords": [
+      22.509107,
+      88.371131
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "golpark",
+    "name": "Golpark",
+    "shortName": "Golpark",
+    "area": "Gariahat / Southern Ave",
+    "coords": [
+      22.513432,
+      88.401745
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "gariahat",
+    "name": "Gariahat",
+    "shortName": "Gariahat",
+    "area": "South Commercial Hub",
+    "coords": [
+      22.519779,
+      88.36543
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "baghajatin",
+    "name": "Baghajatin",
+    "shortName": "Baghajatin",
+    "area": "South Suburban Corridor",
+    "coords": [
+      22.482739,
+      88.386671
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "garia",
+    "name": "Garia",
+    "shortName": "Garia",
+    "area": "Southern Terminal",
+    "coords": [
+      22.472658,
+      88.397751
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "parnasree",
+    "name": "Parnasree",
+    "shortName": "Parnasree",
+    "area": "Behala West Terminal",
+    "coords": [
+      22.510188,
+      88.306175
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "taratala",
+    "name": "Taratala Crossing",
+    "shortName": "Taratala",
+    "area": "Diamond Harbour Rd",
+    "coords": [
+      22.507686,
+      88.320384
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "mominpur",
+    "name": "Mominpur",
+    "shortName": "Mominpur",
+    "area": "South-West Junction",
+    "coords": [
+      22.524588,
+      88.321875
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "khidirpur",
+    "name": "Khidirpur",
+    "shortName": "Khidirpur",
+    "area": "Port & Dock Corridor",
+    "coords": [
+      22.537618,
+      88.315821
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "hastings",
+    "name": "Hastings",
+    "shortName": "Hastings",
+    "area": "Maidan West",
+    "coords": [
+      22.548978,
+      88.328013
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "pts",
+    "name": "P.T.S.",
+    "shortName": "P.T.S.",
+    "area": "Maidan / Vidyasagar Setu",
+    "coords": [
+      22.550349,
+      88.345713
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "joka",
+    "name": "Joka",
+    "shortName": "Joka",
+    "area": "Diamond Harbour Rd South",
+    "coords": [
+      22.45335,
+      88.30252
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "thakurpukur",
+    "name": "Thakurpukur",
+    "shortName": "Thakurpukur",
+    "area": "Diamond Harbour Rd",
+    "coords": [
+      22.464368,
+      88.307532
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "behala",
+    "name": "Behala",
+    "shortName": "Behala",
+    "area": "Behala Corridor",
+    "coords": [
+      22.501572,
+      88.320943
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "alipore-zoo",
+    "name": "Alipore Zoo",
+    "shortName": "Alipore Zoo",
+    "area": "Alipore",
+    "coords": [
+      22.53659,
+      88.332112
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "newtown-sapoorji",
+    "name": "New Town (Sapoorji)",
+    "shortName": "Sapoorji",
+    "area": "New Town Action Area III",
+    "coords": [
+      22.566963,
+      88.513828
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "narkel-bagan",
+    "name": "Narkel Bagan",
+    "shortName": "Narkel Bagan",
+    "area": "New Town Action Area I",
+    "coords": [
+      22.578575,
+      88.47167
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "newtown",
+    "name": "New Town",
+    "shortName": "New Town",
+    "area": "Smart City Corridor",
+    "coords": [
+      22.588283,
+      88.473448
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "sdf",
+    "name": "SDF (Salt Lake Sector V)",
+    "shortName": "SDF / Sec V",
+    "area": "Salt Lake IT Hub",
+    "coords": [
+      22.56888,
+      88.431054
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "chingrighata",
+    "name": "Chingrighata",
+    "shortName": "Chingrighata",
+    "area": "EM Bypass Junction",
+    "coords": [
+      22.558022,
+      88.411317
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "science-city",
+    "name": "Science City",
+    "shortName": "Science City",
+    "area": "EM Bypass",
+    "coords": [
+      22.54006,
+      88.395847
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "topsia",
+    "name": "Topsia",
+    "shortName": "Topsia",
+    "area": "EM Bypass / Topsia Xing",
+    "coords": [
+      22.532999,
+      88.396419
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "airport-gate-1",
+    "name": "Airport Gate No. 1",
+    "shortName": "Airport Gate 1",
+    "area": "NSCBI Airport",
+    "coords": [
+      22.656462,
+      88.446725
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "kaikhali",
+    "name": "Kaikhali / Haldiram",
+    "shortName": "Kaikhali",
+    "area": "VIP Road",
+    "coords": [
+      22.634421,
+      88.434617
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "baguiati",
+    "name": "Baguiati",
+    "shortName": "Baguiati",
+    "area": "VIP Road",
+    "coords": [
+      22.609668,
+      88.427683
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "lake-town",
+    "name": "Lake Town Crossing",
+    "shortName": "Lake Town",
+    "area": "VIP Road",
+    "coords": [
+      22.605728,
+      88.402961
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "ultadanga",
+    "name": "Ultadanga (HUDCO)",
+    "shortName": "Ultadanga",
+    "area": "VIP Road / EM Bypass",
+    "coords": [
+      22.596128,
+      88.385283
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "kankurgachi",
+    "name": "Kankurgachi",
+    "shortName": "Kankurgachi",
+    "area": "North-East Kolkata",
+    "coords": [
+      22.580257,
+      88.390137
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "manicktala",
+    "name": "Manicktala",
+    "shortName": "Manicktala",
+    "area": "North Kolkata",
+    "coords": [
+      22.581427,
+      88.392786
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "girish-park",
+    "name": "Girish Park",
+    "shortName": "Girish Park",
+    "area": "Central Avenue",
+    "coords": [
+      22.587145,
+      88.362942
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "mg-road",
+    "name": "M.G. Road Crossing",
+    "shortName": "M.G. Road",
+    "area": "Central Kolkata",
+    "coords": [
+      22.580921,
+      88.361327
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "barabazar",
+    "name": "Burrabazar",
+    "shortName": "Burrabazar",
+    "area": "Central Commercial Hub",
+    "coords": [
+      22.581991,
+      88.354169
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "shyambazar",
+    "name": "Shyambazar",
+    "shortName": "Shyambazar",
+    "area": "North Kolkata 5-Point",
+    "coords": [
+      22.601335,
+      88.372497
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "nager-bazar",
+    "name": "Nager Bazar",
+    "shortName": "Nager Bazar",
+    "area": "Dum Dum",
+    "coords": [
+      22.622809,
+      88.414126
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "barasat",
+    "name": "Barasat",
+    "shortName": "Barasat",
+    "area": "North 24 Parganas Terminal",
+    "coords": [
+      22.719107,
+      88.482623
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "madhyamgram",
+    "name": "Madhyamgram Chowrasta",
+    "shortName": "Madhyamgram",
+    "area": "Jessore Road",
+    "coords": [
+      22.694784,
+      88.453018
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "birati",
+    "name": "Birati More",
+    "shortName": "Birati",
+    "area": "Jessore Road",
+    "coords": [
+      22.663212,
+      88.427127
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "id": "lalbazar",
+    "name": "Lalbazar",
+    "shortName": "Lalbazar",
+    "area": "B.B.D. Bag East",
+    "coords": [
+      22.572361,
+      88.352126
+    ],
+    "coordsVerified": true,
+    "coordSource": "OpenStreetMap Nominatim"
+  }
 ];
 
 export const STOP_BY_ID: Record<string, BusStop> = Object.fromEntries(
@@ -107,140 +669,398 @@ export const STOP_BY_ID: Record<string, BusStop> = Object.fromEntries(
 
 export const KOLKATA_ROUTES: BusRoute[] = [
   {
-    id: 'route-ac12',
-    busNumber: 'AC-12',
-    name: 'Howrah — Jadavpur 8B',
-    category: 'AC Electric',
-    operator: 'WBTC Smart Fleet',
-    fareInr: 30,
-    stopIds: [
-      'howrah',
-      'esplanade',
-      'park-street',
-      'rabindra-sadan',
-      'hazra',
-      'rashbehari',
-      'gariahat',
-      'jadavpur',
+    "id": "wbtc-ac-1",
+    "busNumber": "AC-1",
+    "name": "Jadavpore \u2014 Howrah",
+    "category": "AC",
+    "operator": "West Bengal Transport Corporation (WBTC)",
+    "originTerminal": "Jadavpore",
+    "destinationTerminal": "Howrah",
+    "direction": "Bidirectional (Published Register)",
+    "depot": "Unverified (not listed in WBTC intra-city register)",
+    "operatingStatus": "published_in_register",
+    "liveStatusVerified": false,
+    "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+    "verifiedDate": "2026-12-13",
+    "fareInr": null,
+    "occupancy": null,
+    "occupancyPercent": null,
+    "vehicleReg": null,
+    "stopIds": [
+      "jadavpur-ps",
+      "prince-anwar-shah",
+      "tollygunge-phari",
+      "hazra",
+      "elgin",
+      "esplanade",
+      "howrah-station"
     ],
-    initialProgress: 0.22,
-    speedPerTick: 0.012,
-    occupancy: 'Low',
-    occupancyPercent: 34,
-    baseEtaMinutes: 4,
-    nextHeadwayMinutes: 10,
-    vehicleReg: 'WB-05-E-4821',
+    "initialProgress": 0.15,
+    "speedPerTick": 0.015,
+    "baseEtaMinutes": 5,
+    "nextHeadwayMinutes": 15
   },
   {
-    id: 'route-s12',
-    busNumber: 'S-12',
-    name: 'Howrah — Salt Lake Sector V',
-    category: 'AC Volvo',
-    operator: 'WBTC Express',
-    fareInr: 35,
-    stopIds: ['howrah', 'esplanade', 'sealdah', 'ultadanga', 'sector-v'],
-    initialProgress: 0.35,
-    speedPerTick: 0.015,
-    occupancy: 'Moderate',
-    occupancyPercent: 62,
-    baseEtaMinutes: 6,
-    nextHeadwayMinutes: 12,
-    vehicleReg: 'WB-04-J-1190',
+    "id": "wbtc-ac-2",
+    "busNumber": "AC-2",
+    "name": "Barasat \u2014 Howrah Station",
+    "category": "AC",
+    "operator": "West Bengal Transport Corporation (WBTC)",
+    "originTerminal": "Barasat",
+    "destinationTerminal": "Howrah Station",
+    "direction": "Bidirectional (Published Register)",
+    "depot": "Unverified (not listed in WBTC intra-city register)",
+    "operatingStatus": "published_in_register",
+    "liveStatusVerified": false,
+    "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+    "verifiedDate": "2026-12-13",
+    "fareInr": null,
+    "occupancy": null,
+    "occupancyPercent": null,
+    "vehicleReg": null,
+    "stopIds": [
+      "barasat",
+      "madhyamgram",
+      "birati",
+      "airport-gate-1",
+      "kaikhali",
+      "baguiati",
+      "lake-town",
+      "ultadanga",
+      "kankurgachi",
+      "manicktala",
+      "girish-park",
+      "mg-road",
+      "howrah-bridge-east",
+      "howrah-station"
+    ],
+    "initialProgress": 0.25,
+    "speedPerTick": 0.011,
+    "baseEtaMinutes": 6,
+    "nextHeadwayMinutes": 15
   },
   {
-    id: 'route-vs2',
-    busNumber: 'VS-2',
-    name: 'Airport — Jadavpur via EM Bypass',
-    category: 'AC Volvo',
-    operator: 'WBTC Airport Link',
-    fareInr: 50,
-    stopIds: [
-      'airport',
-      'ultadanga',
-      'sector-v',
-      'biswa-bangla',
-      'ruby',
-      'gariahat',
-      'jadavpur',
+    "id": "wbtc-ac-4",
+    "busNumber": "AC-4",
+    "name": "Parnasree \u2014 Howrah",
+    "category": "AC",
+    "operator": "West Bengal Transport Corporation (WBTC)",
+    "originTerminal": "Parnasree",
+    "destinationTerminal": "Howrah",
+    "direction": "Bidirectional (Published Register)",
+    "depot": "Unverified (not listed in WBTC intra-city register)",
+    "operatingStatus": "published_in_register",
+    "liveStatusVerified": false,
+    "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+    "verifiedDate": "2026-12-13",
+    "fareInr": null,
+    "occupancy": null,
+    "occupancyPercent": null,
+    "vehicleReg": null,
+    "stopIds": [
+      "parnasree",
+      "taratala",
+      "mominpur",
+      "khidirpur",
+      "hastings",
+      "pts",
+      "rabindra-sadan",
+      "park-street",
+      "esplanade",
+      "bbd-bag",
+      "howrah-station"
     ],
-    initialProgress: 0.48,
-    speedPerTick: 0.011,
-    occupancy: 'Low',
-    occupancyPercent: 28,
-    baseEtaMinutes: 7,
-    nextHeadwayMinutes: 18,
-    vehicleReg: 'WB-05-V-9034',
+    "initialProgress": 0.2,
+    "speedPerTick": 0.013,
+    "baseEtaMinutes": 5,
+    "nextHeadwayMinutes": 15
   },
   {
-    id: 'route-ac39',
-    busNumber: 'AC-39',
-    name: 'Howrah — New Town Smart Corridor',
-    category: 'AC Electric',
-    operator: 'WBTC Green Line',
-    fareInr: 40,
-    stopIds: [
-      'howrah',
-      'esplanade',
-      'sealdah',
-      'ultadanga',
-      'sector-v',
-      'biswa-bangla',
+    "id": "wbtc-ac-5",
+    "busNumber": "AC-5",
+    "name": "Garia \u2014 Howrah",
+    "category": "AC",
+    "operator": "West Bengal Transport Corporation (WBTC)",
+    "originTerminal": "Garia",
+    "destinationTerminal": "Howrah",
+    "direction": "Bidirectional (Published Register)",
+    "depot": "Unverified (not listed in WBTC intra-city register)",
+    "operatingStatus": "published_in_register",
+    "liveStatusVerified": false,
+    "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+    "verifiedDate": "2026-12-13",
+    "fareInr": null,
+    "occupancy": null,
+    "occupancyPercent": null,
+    "vehicleReg": null,
+    "stopIds": [
+      "garia",
+      "baghajatin",
+      "jadavpur",
+      "golpark",
+      "gariahat",
+      "rashbehari",
+      "hazra",
+      "elgin",
+      "park-street",
+      "esplanade",
+      "bbd-bag",
+      "howrah-bridge-east",
+      "howrah-station"
     ],
-    initialProgress: 0.15,
-    speedPerTick: 0.014,
-    occupancy: 'High',
-    occupancyPercent: 86,
-    baseEtaMinutes: 3,
-    nextHeadwayMinutes: 9,
-    vehicleReg: 'WB-05-E-7712',
+    "initialProgress": 0.2,
+    "speedPerTick": 0.012,
+    "baseEtaMinutes": 4,
+    "nextHeadwayMinutes": 12
   },
   {
-    id: 'route-e1',
-    busNumber: 'E-1',
-    name: 'Esplanade — Ruby EM Bypass',
-    category: 'AC Electric',
-    operator: 'WBTC Metro Feeder',
-    fareInr: 25,
-    stopIds: [
-      'esplanade',
-      'park-street',
-      'rabindra-sadan',
-      'rashbehari',
-      'gariahat',
-      'ruby',
+    "id": "wbtc-ac-12",
+    "busNumber": "AC-12",
+    "name": "New Town (Sapoorji) \u2014 Howrah",
+    "category": "AC",
+    "operator": "West Bengal Transport Corporation (WBTC)",
+    "originTerminal": "New Town (Sapoorji)",
+    "destinationTerminal": "Howrah",
+    "direction": "Bidirectional (Published Register)",
+    "depot": "Unverified (not listed in WBTC intra-city register)",
+    "operatingStatus": "published_in_register",
+    "liveStatusVerified": false,
+    "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+    "verifiedDate": "2026-12-13",
+    "fareInr": null,
+    "occupancy": null,
+    "occupancyPercent": null,
+    "vehicleReg": null,
+    "stopIds": [
+      "newtown-sapoorji",
+      "narkel-bagan",
+      "newtown",
+      "sdf",
+      "chingrighata",
+      "science-city",
+      "topsia",
+      "exide",
+      "esplanade",
+      "bbd-bag",
+      "howrah-station"
     ],
-    initialProgress: 0.3,
-    speedPerTick: 0.016,
-    occupancy: 'Moderate',
-    occupancyPercent: 55,
-    baseEtaMinutes: 5,
-    nextHeadwayMinutes: 8,
-    vehicleReg: 'WB-05-E-3098',
+    "initialProgress": 0.22,
+    "speedPerTick": 0.013,
+    "baseEtaMinutes": 4,
+    "nextHeadwayMinutes": 12
   },
   {
-    id: 'route-s9',
-    busNumber: 'S-9',
-    name: 'Jadavpur 8B — Kolkata Airport',
-    category: 'Express',
-    operator: 'CSTC City Connect',
-    fareInr: 45,
-    stopIds: [
-      'jadavpur',
-      'gariahat',
-      'rashbehari',
-      'park-street',
-      'sealdah',
-      'ultadanga',
-      'airport',
+    "id": "wbtc-ac-12d",
+    "busNumber": "AC-12D",
+    "name": "Joka \u2014 Howrah",
+    "category": "AC",
+    "operator": "West Bengal Transport Corporation (WBTC)",
+    "originTerminal": "Joka",
+    "destinationTerminal": "Howrah",
+    "direction": "Bidirectional (Published Register)",
+    "depot": "Unverified (not listed in WBTC intra-city register)",
+    "operatingStatus": "published_in_register",
+    "liveStatusVerified": false,
+    "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+    "verifiedDate": "2026-12-13",
+    "fareInr": null,
+    "occupancy": null,
+    "occupancyPercent": null,
+    "vehicleReg": null,
+    "stopIds": [
+      "joka",
+      "thakurpukur",
+      "behala",
+      "mominpur",
+      "alipore-zoo",
+      "pts",
+      "rabindra-sadan",
+      "esplanade",
+      "bbd-bag",
+      "howrah-station"
     ],
-    initialProgress: 0.28,
-    speedPerTick: 0.013,
-    occupancy: 'Moderate',
-    occupancyPercent: 68,
-    baseEtaMinutes: 9,
-    nextHeadwayMinutes: 15,
-    vehicleReg: 'WB-04-H-5520',
+    "initialProgress": 0.18,
+    "speedPerTick": 0.013,
+    "baseEtaMinutes": 6,
+    "nextHeadwayMinutes": 15
   },
+  {
+    "id": "wbtc-ac-39",
+    "busNumber": "AC-39",
+    "name": "Howrah \u2014 Airport Gate No. 1",
+    "category": "AC",
+    "operator": "West Bengal Transport Corporation (WBTC)",
+    "originTerminal": "Howrah",
+    "destinationTerminal": "Air Port",
+    "direction": "Bidirectional (Published Register)",
+    "depot": "Unverified (not listed in WBTC intra-city register)",
+    "operatingStatus": "published_in_register",
+    "liveStatusVerified": false,
+    "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+    "verifiedDate": "2026-12-13",
+    "fareInr": null,
+    "occupancy": null,
+    "occupancyPercent": null,
+    "vehicleReg": null,
+    "stopIds": [
+      "howrah-station",
+      "howrah-bridge-east",
+      "bbd-bag",
+      "esplanade",
+      "lalbazar",
+      "mg-road",
+      "girish-park",
+      "manicktala",
+      "kankurgachi",
+      "ultadanga",
+      "lake-town",
+      "baguiati",
+      "kaikhali",
+      "airport-gate-1"
+    ],
+    "initialProgress": 0.16,
+    "speedPerTick": 0.012,
+    "baseEtaMinutes": 5,
+    "nextHeadwayMinutes": 14
+  },
+  {
+    "id": "wbtc-ac-40",
+    "busNumber": "AC-40",
+    "name": "Airport Gate No. 1 \u2014 Howrah Maidan",
+    "category": "AC",
+    "operator": "West Bengal Transport Corporation (WBTC)",
+    "originTerminal": "Airport Gate No. 1",
+    "destinationTerminal": "Howrah Maidan",
+    "direction": "Bidirectional (Published Register)",
+    "depot": "Unverified (not listed in WBTC intra-city register)",
+    "operatingStatus": "published_in_register",
+    "liveStatusVerified": false,
+    "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+    "verifiedDate": "2026-12-13",
+    "fareInr": null,
+    "occupancy": null,
+    "occupancyPercent": null,
+    "vehicleReg": null,
+    "stopIds": [
+      "airport-gate-1",
+      "nager-bazar",
+      "lake-town",
+      "shyambazar",
+      "girish-park",
+      "mg-road",
+      "barabazar",
+      "howrah-station",
+      "howrah-maidan"
+    ],
+    "initialProgress": 0.2,
+    "speedPerTick": 0.014,
+    "baseEtaMinutes": 5,
+    "nextHeadwayMinutes": 15
+  },
+  {
+    "id": "wbtc-e-1",
+    "busNumber": "E-1",
+    "name": "Jadavpore \u2014 Howrah",
+    "category": "Express / Special (E-Series)",
+    "operator": "West Bengal Transport Corporation (WBTC)",
+    "originTerminal": "Jadavpore",
+    "destinationTerminal": "Howrah",
+    "direction": "Bidirectional (Published Register)",
+    "depot": "Unverified (not listed in WBTC intra-city register)",
+    "operatingStatus": "published_in_register",
+    "liveStatusVerified": false,
+    "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+    "verifiedDate": "2026-12-13",
+    "fareInr": null,
+    "occupancy": null,
+    "occupancyPercent": null,
+    "vehicleReg": null,
+    "stopIds": [
+      "jadavpur",
+      "dhakuria",
+      "golpark",
+      "rashbehari",
+      "hazra",
+      "elgin",
+      "rabindra-sadan",
+      "park-street",
+      "esplanade",
+      "bbd-bag",
+      "howrah-station"
+    ],
+    "initialProgress": 0.25,
+    "speedPerTick": 0.014,
+    "baseEtaMinutes": 4,
+    "nextHeadwayMinutes": 10
+  },
+  {
+    "id": "wbtc-e-4",
+    "busNumber": "E-4",
+    "name": "Parnasree \u2014 Howrah",
+    "category": "Express / Special (E-Series)",
+    "operator": "West Bengal Transport Corporation (WBTC)",
+    "originTerminal": "Parnasree",
+    "destinationTerminal": "Howrah",
+    "direction": "Bidirectional (Published Register)",
+    "depot": "Unverified (not listed in WBTC intra-city register)",
+    "operatingStatus": "published_in_register",
+    "liveStatusVerified": false,
+    "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+    "verifiedDate": "2026-12-13",
+    "fareInr": null,
+    "occupancy": null,
+    "occupancyPercent": null,
+    "vehicleReg": null,
+    "stopIds": [
+      "parnasree",
+      "taratala",
+      "mominpur",
+      "khidirpur",
+      "esplanade",
+      "bbd-bag",
+      "howrah-bridge-east",
+      "howrah-station"
+    ],
+    "initialProgress": 0.2,
+    "speedPerTick": 0.015,
+    "baseEtaMinutes": 5,
+    "nextHeadwayMinutes": 12
+  },
+  {
+    "id": "wbtc-s-2",
+    "busNumber": "S-2",
+    "name": "Kundghat \u2014 Howrah",
+    "category": "Special (S-Series)",
+    "operator": "West Bengal Transport Corporation (WBTC)",
+    "originTerminal": "Kundghat",
+    "destinationTerminal": "Howrah",
+    "direction": "Bidirectional (Published Register)",
+    "depot": "Unverified (not listed in WBTC intra-city register)",
+    "operatingStatus": "published_in_register",
+    "liveStatusVerified": false,
+    "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+    "verifiedDate": "2026-12-13",
+    "fareInr": null,
+    "occupancy": null,
+    "occupancyPercent": null,
+    "vehicleReg": null,
+    "stopIds": [
+      "kudghat",
+      "tollygunge-tram-depot",
+      "tollygunge-phari",
+      "rashbehari",
+      "hazra",
+      "elgin",
+      "esplanade",
+      "bbd-bag",
+      "howrah-bridge-east",
+      "howrah-station"
+    ],
+    "initialProgress": 0.22,
+    "speedPerTick": 0.014,
+    "baseEtaMinutes": 5,
+    "nextHeadwayMinutes": 12
+  }
 ];
 
 export function interpolateRoutePosition(
@@ -290,12 +1110,9 @@ export function findBusesForJourney(
     const srcIdx = route.stopIds.indexOf(sourceId);
     const dstIdx = route.stopIds.indexOf(destinationId);
 
-    // Support both forward direction and reverse direction on the corridor
     if (srcIdx !== -1 && dstIdx !== -1) {
       const orderedStopIds =
-        srcIdx < dstIdx
-          ? route.stopIds
-          : [...route.stopIds].reverse();
+        srcIdx < dstIdx ? route.stopIds : [...route.stopIds].reverse();
 
       const orderedSrcIdx = orderedStopIds.indexOf(sourceId);
       const orderedDstIdx = orderedStopIds.indexOf(destinationId);
@@ -309,7 +1126,6 @@ export function findBusesForJourney(
         .slice(orderedSrcIdx, orderedDstIdx + 1)
         .map((id) => STOP_BY_ID[id]);
 
-      // Start slightly before or at source and advance smoothly through destination
       const startProgress = Math.max(
         0,
         orderedSrcIdx / Math.max(1, orderedStopIds.length - 1) - 0.06
@@ -330,7 +1146,6 @@ export function findBusesForJourney(
         )
       );
 
-      // Bus has departed the immediately preceding stop when floatIndex advances past it
       const hasDepartedPrecedingStop =
         precedingStopIndex >= 0 &&
         pos.floatIndex > precedingStopIndex + 0.05 &&
@@ -367,6 +1182,7 @@ export function findBusesForJourney(
         journeyProgressPercent,
         hasDepartedPrecedingStop,
         hasReachedDestination,
+        gpsMode: 'simulated',
       });
     }
   }
