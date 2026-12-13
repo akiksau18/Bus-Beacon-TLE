@@ -2,11 +2,14 @@ import React from 'react';
 import { Bell, Bus, Compass, MapPin, Menu, Radio, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+import type { BackendConnectionStatus } from '../services/transitApi';
+
 interface NavbarProps {
   unreadCount: number;
   onToggleNotifications: () => void;
   onNavigate: (sectionId: string) => void;
   activeSection: string;
+  connectionStatus?: BackendConnectionStatus;
 }
 
 const NAV_ITEMS = [
@@ -21,6 +24,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleNotifications,
   onNavigate,
   activeSection,
+  connectionStatus = 'offline',
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
@@ -87,9 +91,33 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Right Actions */}
         <div className="flex items-center gap-2.5">
-          <div className="hidden items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 lg:flex">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-            Simulated Live Feed
+          <div
+            className={`hidden items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium lg:flex ${
+              connectionStatus === 'connected'
+                ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300'
+                : connectionStatus === 'reconnecting' ||
+                  connectionStatus === 'connecting'
+                ? 'border-amber-500/25 bg-amber-500/10 text-amber-300'
+                : 'border-slate-700 bg-slate-900/70 text-slate-300'
+            }`}
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${
+                connectionStatus === 'connected'
+                  ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]'
+                  : connectionStatus === 'reconnecting' ||
+                    connectionStatus === 'connecting'
+                  ? 'animate-pulse bg-amber-400'
+                  : 'bg-slate-400'
+              }`}
+            />
+            {connectionStatus === 'connected'
+              ? 'WS Live • Simulated GPS'
+              : connectionStatus === 'reconnecting'
+              ? 'Reconnecting WS...'
+              : connectionStatus === 'connecting'
+              ? 'Connecting Backend...'
+              : 'Local Fallback (Simulated)'}
           </div>
 
           <button

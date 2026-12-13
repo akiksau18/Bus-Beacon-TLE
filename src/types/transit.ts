@@ -33,14 +33,24 @@ export interface BusRoute {
 export interface MatchedBus extends BusRoute {
   sourceStop: BusStop;
   destinationStop: BusStop;
+  /** Immediately preceding stop before destination in the ordered route sequence */
+  precedingStop: BusStop | null;
+  precedingStopIndex: number;
+  destinationIndex: number;
   stopsBetween: BusStop[];
   etaToSourceMinutes: number;
   tripDurationMinutes: number;
   isDirect: boolean;
   /** Index of the bus's current simulated position along stopIds */
   currentStopFloatIndex: number;
+  currentStop: BusStop;
+  previousStop: BusStop | null;
   currentCoords: [number, number];
   nextStop: BusStop;
+  /** 0-100 progress from sourceStop to destinationStop */
+  journeyProgressPercent: number;
+  hasDepartedPrecedingStop: boolean;
+  hasReachedDestination: boolean;
 }
 
 export interface TransitNotification {

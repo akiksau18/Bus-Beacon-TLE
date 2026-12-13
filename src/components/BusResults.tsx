@@ -115,6 +115,7 @@ export const BusResults: React.FC<BusResultsProps> = ({
                 key={bus.id}
                 type="button"
                 onClick={() => onSelectBus(bus.id)}
+                aria-pressed={isSelected}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, delay: index * 0.06 }}

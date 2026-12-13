@@ -39,15 +39,65 @@ export const JourneyProgress: React.FC<JourneyProgressProps> = ({
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-400">
             <Clock className="h-3.5 w-3.5" />
-            Live Stop Progression (Simulated)
+            Live Stop Progression (Simulated GPS)
           </div>
           <h3 className="mt-1 font-display text-xl font-bold text-white">
             Route {selectedBus.busNumber} Timeline
           </h3>
         </div>
         <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 font-mono text-xs text-cyan-300">
-          {stops.length} Total Stops
+          {selectedBus.journeyProgressPercent}% Complete
         </span>
+      </div>
+
+      {/* Visual Journey Progress Indicator */}
+      <div className="mb-5 rounded-xl border border-slate-800/90 bg-slate-900/60 p-4">
+        <div className="mb-2 flex items-center justify-between text-xs">
+          <span className="font-medium text-slate-300">
+            {sourceStop.shortName} → {destinationStop.shortName}
+          </span>
+          <span className="font-mono text-cyan-300">
+            {selectedBus.hasReachedDestination
+              ? 'Arrived at Destination'
+              : `${selectedBus.journeyProgressPercent}%`}
+          </span>
+        </div>
+        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+          <motion.div
+            className="h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500"
+            initial={false}
+            animate={{ width: `${selectedBus.journeyProgressPercent}%` }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+          />
+        </div>
+
+        {/* Previous, Current, and Destination Stop Readout */}
+        <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <div className="rounded-lg border border-slate-800 bg-[#060E1E]/80 px-3 py-2">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              Previous Stop
+            </p>
+            <p className="mt-0.5 truncate text-xs font-bold text-slate-200">
+              {selectedBus.previousStop?.shortName ?? 'Route Origin'}
+            </p>
+          </div>
+          <div className="rounded-lg border border-cyan-400/35 bg-cyan-500/10 px-3 py-2">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
+              Current Stop
+            </p>
+            <p className="mt-0.5 truncate text-xs font-bold text-white">
+              {selectedBus.currentStop.shortName}
+            </p>
+          </div>
+          <div className="rounded-lg border border-slate-800 bg-[#060E1E]/80 px-3 py-2">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              Destination
+            </p>
+            <p className="mt-0.5 truncate text-xs font-bold text-cyan-300">
+              {destinationStop.shortName}
+            </p>
+          </div>
+        </div>
       </div>
 
       <div className="relative space-y-0">
@@ -56,6 +106,7 @@ export const JourneyProgress: React.FC<JourneyProgressProps> = ({
           const isCurrentSegment = idx === Math.floor(currentFloat);
           const isSource = stop.id === sourceStop.id;
           const isDest = stop.id === destinationStop.id;
+          const isPreceding = selectedBus.precedingStop?.id === stop.id;
           const isLast = idx === stops.length - 1;
 
           const stopsAway = Math.max(0, idx - Math.floor(currentFloat));
@@ -125,6 +176,11 @@ export const JourneyProgress: React.FC<JourneyProgressProps> = ({
                     {isDest && (
                       <span className="rounded-md bg-cyan-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
                         Destination
+                      </span>
+                    )}
+                    {isPreceding && (
+                      <span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                        Alert Trigger Stop
                       </span>
                     )}
                     {isCurrentSegment && (

@@ -4,45 +4,44 @@ import {
   BellRing,
   CheckCircle2,
   MapPin,
+  Pause,
+  Play,
+  Radio,
+  RotateCcw,
   ShieldAlert,
   Sparkles,
-  Volume2,
 } from 'lucide-react';
 import type { BusStop, MatchedBus } from '../types/transit';
-
-export type AlertThreshold = '1-stop' | '2-stops' | '500m';
 
 interface SmartDestinationAlertProps {
   destinationStop: BusStop;
   selectedBus: MatchedBus | null;
   alertArmed: boolean;
   onToggleArm: () => void;
-  threshold: AlertThreshold;
-  onThresholdChange: (t: AlertThreshold) => void;
   alertTriggered: boolean;
-  onTestTrigger: () => void;
+  hasTriggeredOnce: boolean;
   onDismissTriggered: () => void;
+  isSimPaused: boolean;
+  onTogglePause: () => void;
+  onResetSimulation: () => void;
 }
-
-const THRESHOLD_OPTIONS: { id: AlertThreshold; label: string; sub: string }[] = [
-  { id: '1-stop', label: '1 Stop Before', sub: '~3 mins prior' },
-  { id: '2-stops', label: '2 Stops Before', sub: '~6 mins prior' },
-  { id: '500m', label: '500m Geofence', sub: 'GPS radius' },
-];
 
 export const SmartDestinationAlert: React.FC<SmartDestinationAlertProps> = ({
   destinationStop,
   selectedBus,
   alertArmed,
   onToggleArm,
-  threshold,
-  onThresholdChange,
   alertTriggered,
-  onTestTrigger,
+  hasTriggeredOnce,
   onDismissTriggered,
+  isSimPaused,
+  onTogglePause,
+  onResetSimulation,
 }) => {
+  const precedingStop = selectedBus?.precedingStop ?? null;
+
   return (
-    <div className="glass-panel flex flex-col justify-between rounded-2xl p-5 sm:p-6">
+    <div className="glass-panel flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6">
       <div>
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
@@ -76,66 +75,113 @@ export const SmartDestinationAlert: React.FC<SmartDestinationAlertProps> = ({
         </div>
 
         <p className="text-sm leading-relaxed text-slate-300">
-          Never miss your stop in Kolkata traffic. Bus Beacon monitors your
-          simulated GPS proximity and alerts you before reaching{' '}
+          Monitors the ordered route sequence and alerts you once per journey
+          as soon as your bus departs the stop immediately preceding{' '}
           <strong className="text-cyan-300">{destinationStop.name}</strong>.
         </p>
 
-        {/* Target Destination Pill */}
-        <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/75 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400">
+        {/* Preceding Stop -> Destination Sequence Card */}
+        <div className="mt-4 space-y-2.5 rounded-xl border border-slate-800 bg-slate-900/75 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/15 text-amber-300">
+                <Radio className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  Immediately Preceding Stop (Trigger)
+                </p>
+                <p className="text-sm font-bold text-white">
+                  {precedingStop ? precedingStop.name : 'Origin Stop'}
+                </p>
+              </div>
+            </div>
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                hasTriggeredOnce
+                  ? 'bg-cyan-500/20 text-cyan-300'
+                  : alertArmed
+                  ? 'bg-emerald-500/15 text-emerald-300'
+                  : 'bg-slate-800 text-slate-400'
+              }`}
+            >
+              {hasTriggeredOnce
+                ? 'Alert Sent'
+                : alertArmed
+                ? 'Armed'
+                : 'Standby'}
+            </span>
+          </div>
+
+          <div className="border-t border-slate-800/80 pt-2.5 flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400">
               <MapPin className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                Target Stop
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                Target Destination Stop
               </p>
-              <p className="text-sm font-bold text-white">
+              <p className="text-sm font-bold text-cyan-300">
                 {destinationStop.name}
               </p>
             </div>
           </div>
-          <span
-            className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-              alertArmed
-                ? 'bg-emerald-500/15 text-emerald-300'
-                : 'bg-slate-800 text-slate-400'
-            }`}
-          >
-            {alertArmed ? 'Armed' : 'Standby'}
-          </span>
         </div>
 
-        {/* Threshold Selector */}
-        <div className="mt-4">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Alert Trigger Radius
-          </p>
-          <div className="grid grid-cols-3 gap-2">
-            {THRESHOLD_OPTIONS.map((opt) => {
-              const active = threshold === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => onThresholdChange(opt.id)}
-                  className={`rounded-xl border px-2.5 py-2.5 text-left transition-all ${
-                    active
-                      ? 'border-cyan-400/60 bg-cyan-500/15 text-white'
-                      : 'border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
-                  }`}
-                >
-                  <div className="text-xs font-bold">{opt.label}</div>
-                  <div className="text-[10px] text-slate-400">{opt.sub}</div>
-                </button>
-              );
-            })}
+        {/* Simulated GPS Playback Controls */}
+        <div className="mt-4 rounded-xl border border-slate-800/90 bg-slate-900/55 p-3.5">
+          <div className="mb-2.5 flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Simulated GPS Controls
+            </span>
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
+                isSimPaused
+                  ? 'bg-amber-500/15 text-amber-300'
+                  : 'bg-emerald-500/15 text-emerald-300'
+              }`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  isSimPaused ? 'bg-amber-400' : 'animate-pulse bg-emerald-400'
+                }`}
+              />
+              {isSimPaused ? 'Paused' : 'Live Sim'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={onTogglePause}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3.5 py-2.5 text-xs font-semibold text-cyan-300 transition-all hover:bg-cyan-500/25"
+            >
+              {isSimPaused ? (
+                <>
+                  <Play className="h-3.5 w-3.5" />
+                  Resume GPS
+                </>
+              ) : (
+                <>
+                  <Pause className="h-3.5 w-3.5" />
+                  Pause GPS
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={onResetSimulation}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-800/70 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition-all hover:border-cyan-400/40 hover:text-white"
+            >
+              <RotateCcw className="h-3.5 w-3.5 text-cyan-400" />
+              Reset Journey
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Triggered Banner or Test Action */}
+      {/* Prominent Triggered Alert Banner */}
       <div className="mt-5 space-y-3">
         <AnimatePresence>
           {alertTriggered && (
@@ -143,7 +189,7 @@ export const SmartDestinationAlert: React.FC<SmartDestinationAlertProps> = ({
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -8 }}
-              className="rounded-xl border border-cyan-400/60 bg-gradient-to-r from-blue-600/30 via-cyan-500/25 to-sky-500/20 p-4 shadow-lg shadow-cyan-500/20"
+              className="rounded-xl border border-cyan-400/70 bg-gradient-to-r from-blue-600/35 via-cyan-500/25 to-sky-500/20 p-4 shadow-lg shadow-cyan-500/25"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
@@ -152,12 +198,12 @@ export const SmartDestinationAlert: React.FC<SmartDestinationAlertProps> = ({
                   </div>
                   <div>
                     <h4 className="font-display text-sm font-bold text-white">
-                      Prepare to Alight!
+                      Your destination is approaching. Get ready to deboard!
                     </h4>
-                    <p className="mt-0.5 text-xs text-cyan-100">
-                      {selectedBus
-                        ? `Bus ${selectedBus.busNumber} is approaching ${destinationStop.shortName}.`
-                        : `Approaching ${destinationStop.shortName}.`}
+                    <p className="mt-1 text-xs text-cyan-100">
+                      {selectedBus && precedingStop
+                        ? `Bus ${selectedBus.busNumber} departed ${precedingStop.shortName}. Next stop: ${destinationStop.name}.`
+                        : `Approaching ${destinationStop.name}.`}
                     </p>
                   </div>
                 </div>
@@ -173,29 +219,25 @@ export const SmartDestinationAlert: React.FC<SmartDestinationAlertProps> = ({
           )}
         </AnimatePresence>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <span className="flex items-center gap-1.5 text-xs text-slate-400">
+        <div className="flex items-center justify-between pt-1 text-xs text-slate-400">
+          <span className="flex items-center gap-1.5">
             {alertArmed ? (
               <>
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                Monitoring simulated bus GPS
+                {hasTriggeredOnce
+                  ? 'Alert delivered (1x per journey)'
+                  : 'Watching ordered stop sequence'}
               </>
             ) : (
               <>
                 <ShieldAlert className="h-3.5 w-3.5 text-slate-500" />
-                Enable toggle to arm alert
+                Alert disarmed
               </>
             )}
           </span>
-
-          <button
-            type="button"
-            onClick={onTestTrigger}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3.5 py-2 text-xs font-semibold text-cyan-300 transition-all hover:bg-cyan-500/25"
-          >
-            <Volume2 className="h-3.5 w-3.5" />
-            Simulate Alert Now
-          </button>
+          <span className="font-mono text-[11px] text-slate-500">
+            Simulated GPS
+          </span>
         </div>
       </div>
     </div>

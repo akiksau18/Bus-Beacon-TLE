@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Bell,
@@ -52,6 +52,15 @@ export const NotificationPanel: React.FC<NotificationPanelProps> = ({
   onMarkAllRead,
   onClearAll,
 }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -71,8 +80,10 @@ export const NotificationPanel: React.FC<NotificationPanelProps> = ({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 360 }}
             transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Transit Notifications"
             className="fixed top-0 right-0 z-50 flex h-full w-full max-w-md flex-col border-l border-cyan-500/20 bg-[#071124]/95 shadow-2xl backdrop-blur-2xl"
-            aria-label="Notification Panel"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-800/90 px-5 py-4">

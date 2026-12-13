@@ -8,11 +8,20 @@
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   }
 
-  html {
+  html,
+  body {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     background-color: #050b16;
     color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
   }
 
   h1, h2, h3, h4, .font-display {

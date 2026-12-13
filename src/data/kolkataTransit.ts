@@ -249,12 +249,14 @@ export function interpolateRoutePosition(
 ): {
   coords: [number, number];
   floatIndex: number;
+  currentStop: BusStop;
+  previousStop: BusStop | null;
   nextStop: BusStop;
 } {
-  const clamped = Math.max(0, Math.min(0.999, progress));
+  const clamped = Math.max(0, Math.min(1, progress));
   const maxIdx = stopIds.length - 1;
   const floatIndex = clamped * maxIdx;
-  const idxA = Math.floor(floatIndex);
+  const idxA = Math.min(maxIdx, Math.floor(floatIndex));
   const idxB = Math.min(maxIdx, idxA + 1);
   const t = floatIndex - idxA;
 
@@ -267,6 +269,8 @@ export function interpolateRoutePosition(
   return {
     coords: [lat, lng],
     floatIndex,
+    currentStop: stopA,
+    previousStop: idxA > 0 ? STOP_BY_ID[stopIds[idxA - 1]] : null,
     nextStop: stopB,
   };
 }
@@ -295,19 +299,47 @@ export function findBusesForJourney(
 
       const orderedSrcIdx = orderedStopIds.indexOf(sourceId);
       const orderedDstIdx = orderedStopIds.indexOf(destinationId);
+      const precedingStopIndex = orderedDstIdx - 1;
+      const precedingStop =
+        precedingStopIndex >= 0
+          ? STOP_BY_ID[orderedStopIds[precedingStopIndex]]
+          : null;
+
       const stopsBetween = orderedStopIds
         .slice(orderedSrcIdx, orderedDstIdx + 1)
         .map((id) => STOP_BY_ID[id]);
 
-      const simulatedProgress =
-        (route.initialProgress + tickOffset * route.speedPerTick) % 0.96;
+      // Start slightly before or at source and advance smoothly through destination
+      const startProgress = Math.max(
+        0,
+        orderedSrcIdx / Math.max(1, orderedStopIds.length - 1) - 0.06
+      );
+      const simulatedProgress = Math.min(
+        1,
+        startProgress + tickOffset * (route.speedPerTick * 2.2)
+      );
 
-      // Ensure simulated bus position feels anchored near the journey
       const pos = interpolateRoutePosition(orderedStopIds, simulatedProgress);
 
       const stopDiff = Math.max(1, orderedDstIdx - orderedSrcIdx);
+      const journeySpan = Math.max(0.001, orderedDstIdx - orderedSrcIdx);
+      const journeyProgressPercent = Math.round(
+        Math.max(
+          0,
+          Math.min(100, ((pos.floatIndex - orderedSrcIdx) / journeySpan) * 100)
+        )
+      );
+
+      // Bus has departed the immediately preceding stop when floatIndex advances past it
+      const hasDepartedPrecedingStop =
+        precedingStopIndex >= 0 &&
+        pos.floatIndex > precedingStopIndex + 0.05 &&
+        pos.floatIndex < orderedDstIdx;
+
+      const hasReachedDestination = pos.floatIndex >= orderedDstIdx - 0.02;
+
       const etaToSource = Math.max(
-        1,
+        0,
         Math.round(
           route.baseEtaMinutes +
             Math.max(0, orderedSrcIdx - pos.floatIndex) * 2.5
@@ -320,13 +352,21 @@ export function findBusesForJourney(
         stopIds: orderedStopIds,
         sourceStop: STOP_BY_ID[sourceId],
         destinationStop: STOP_BY_ID[destinationId],
+        precedingStop,
+        precedingStopIndex,
+        destinationIndex: orderedDstIdx,
         stopsBetween,
         etaToSourceMinutes: etaToSource,
         tripDurationMinutes: tripDuration,
         isDirect: true,
         currentStopFloatIndex: pos.floatIndex,
+        currentStop: pos.currentStop,
+        previousStop: pos.previousStop,
         currentCoords: pos.coords,
         nextStop: pos.nextStop,
+        journeyProgressPercent,
+        hasDepartedPrecedingStop,
+        hasReachedDestination,
       });
     }
   }

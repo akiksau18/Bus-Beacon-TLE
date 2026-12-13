@@ -136,7 +136,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   id="source-stop"
                   value={sourceId}
                   onChange={(e) => onSourceChange(e.target.value)}
-                  className="w-full appearance-none rounded-xl border border-slate-700/80 bg-[#071124]/90 py-3.5 pr-9 pl-10 text-sm font-medium text-white transition-all focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none"
+                  aria-invalid={isSameStop}
+                  aria-describedby={isSameStop ? 'same-stop-error' : undefined}
+                  className="min-h-[48px] w-full appearance-none rounded-xl border border-slate-700/80 bg-[#071124]/90 py-3.5 pr-9 pl-10 text-sm font-medium text-white transition-all hover:border-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none"
                 >
                   {stops.map((stop) => (
                     <option key={stop.id} value={stop.id}>
@@ -175,7 +177,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   id="destination-stop"
                   value={destinationId}
                   onChange={(e) => onDestinationChange(e.target.value)}
-                  className="w-full appearance-none rounded-xl border border-slate-700/80 bg-[#071124]/90 py-3.5 pr-9 pl-10 text-sm font-medium text-white transition-all focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none"
+                  aria-invalid={isSameStop}
+                  aria-describedby={isSameStop ? 'same-stop-error' : undefined}
+                  className="min-h-[48px] w-full appearance-none rounded-xl border border-slate-700/80 bg-[#071124]/90 py-3.5 pr-9 pl-10 text-sm font-medium text-white transition-all hover:border-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none"
                 >
                   {stops.map((stop) => (
                     <option key={stop.id} value={stop.id}>
@@ -199,7 +203,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {isSameStop && (
-            <p className="mt-3 text-xs font-medium text-amber-400">
+            <p
+              id="same-stop-error"
+              role="alert"
+              className="mt-3 text-xs font-medium text-amber-300"
+            >
               Source and destination stops are identical — choose a different
               destination to search routes.
             </p>
@@ -218,7 +226,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   key={preset.label}
                   type="button"
                   onClick={() => onQuickPreset(preset.src, preset.dst)}
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
+                  aria-pressed={active}
+                  className={`min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
                     active
                       ? 'border border-cyan-400/50 bg-cyan-500/15 text-cyan-300'
                       : 'border border-slate-700/70 bg-slate-900/60 text-slate-300 hover:border-cyan-500/40 hover:text-white'

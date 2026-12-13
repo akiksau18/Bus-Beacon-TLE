@@ -280,7 +280,10 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
             onClick={() =>
               setMapStyle((prev) => (prev === 'dark' ? 'osm' : 'dark'))
             }
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
+            aria-label={`Switch map style, currently ${
+              mapStyle === 'dark' ? 'Dark Vector' : 'OSM Standard'
+            }`}
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
           >
             <Layers className="h-3.5 w-3.5 text-cyan-400" />
             {mapStyle === 'dark' ? 'Dark Vector' : 'OSM Standard'}
@@ -289,7 +292,8 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
           <button
             type="button"
             onClick={handleRecenter}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
+            aria-label="Recenter map to active route"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
           >
             <Crosshair className="h-3.5 w-3.5 text-cyan-400" />
             Recenter
@@ -301,7 +305,9 @@ export const LiveMapSection: React.FC<LiveMapSectionProps> = ({
       <div className="glass-panel relative overflow-hidden rounded-2xl p-1.5">
         <div
           ref={mapContainerRef}
-          className="h-[420px] w-full rounded-xl sm:h-[500px]"
+          role="region"
+          aria-label="Interactive Kolkata live bus tracking map"
+          className="h-[340px] w-full rounded-xl sm:h-[440px] lg:h-[520px]"
         />
 
         {/* Floating HUD Overlay */}
