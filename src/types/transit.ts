@@ -25,6 +25,8 @@ export interface BusRoute {
   operatingStatus?: string;
   liveStatusVerified?: boolean;
   sourceUrl?: string;
+  secondarySourceUrl?: string;
+  verificationStatus?: 'verified_in_wbtc_register' | 'requires_verification';
   verifiedDate?: string;
   fareInr: number | null;
   stopIds: string[];

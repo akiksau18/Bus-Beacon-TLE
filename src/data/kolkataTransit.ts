@@ -698,7 +698,9 @@ export const KOLKATA_ROUTES: BusRoute[] = [
     "initialProgress": 0.15,
     "speedPerTick": 0.015,
     "baseEtaMinutes": 5,
-    "nextHeadwayMinutes": 15
+    "nextHeadwayMinutes": 15,
+    "secondarySourceUrl": "https://transport.wb.gov.in/order-002-126-wbtc-dated-26-05-2020-wbtc-city-route-buses-cstc-routes/",
+    "verificationStatus": "verified_in_wbtc_register"
   },
   {
     "id": "wbtc-ac-2",
@@ -737,7 +739,9 @@ export const KOLKATA_ROUTES: BusRoute[] = [
     "initialProgress": 0.25,
     "speedPerTick": 0.011,
     "baseEtaMinutes": 6,
-    "nextHeadwayMinutes": 15
+    "nextHeadwayMinutes": 15,
+    "secondarySourceUrl": "https://transport.wb.gov.in/order-002-126-wbtc-dated-26-05-2020-wbtc-city-route-buses-cstc-routes/",
+    "verificationStatus": "verified_in_wbtc_register"
   },
   {
     "id": "wbtc-ac-4",
@@ -773,7 +777,9 @@ export const KOLKATA_ROUTES: BusRoute[] = [
     "initialProgress": 0.2,
     "speedPerTick": 0.013,
     "baseEtaMinutes": 5,
-    "nextHeadwayMinutes": 15
+    "nextHeadwayMinutes": 15,
+    "secondarySourceUrl": "https://transport.wb.gov.in/order-002-126-wbtc-dated-26-05-2020-wbtc-city-route-buses-cstc-routes/",
+    "verificationStatus": "verified_in_wbtc_register"
   },
   {
     "id": "wbtc-ac-5",
@@ -811,7 +817,9 @@ export const KOLKATA_ROUTES: BusRoute[] = [
     "initialProgress": 0.2,
     "speedPerTick": 0.012,
     "baseEtaMinutes": 4,
-    "nextHeadwayMinutes": 12
+    "nextHeadwayMinutes": 12,
+    "secondarySourceUrl": "https://transport.wb.gov.in/order-002-126-wbtc-dated-26-05-2020-wbtc-city-route-buses-cstc-routes/",
+    "verificationStatus": "verified_in_wbtc_register"
   },
   {
     "id": "wbtc-ac-12",
@@ -847,7 +855,9 @@ export const KOLKATA_ROUTES: BusRoute[] = [
     "initialProgress": 0.22,
     "speedPerTick": 0.013,
     "baseEtaMinutes": 4,
-    "nextHeadwayMinutes": 12
+    "nextHeadwayMinutes": 12,
+    "secondarySourceUrl": "https://transport.wb.gov.in/order-002-126-wbtc-dated-26-05-2020-wbtc-city-route-buses-cstc-routes/",
+    "verificationStatus": "verified_in_wbtc_register"
   },
   {
     "id": "wbtc-ac-12d",
@@ -882,7 +892,9 @@ export const KOLKATA_ROUTES: BusRoute[] = [
     "initialProgress": 0.18,
     "speedPerTick": 0.013,
     "baseEtaMinutes": 6,
-    "nextHeadwayMinutes": 15
+    "nextHeadwayMinutes": 15,
+    "secondarySourceUrl": "https://transport.wb.gov.in/order-002-126-wbtc-dated-26-05-2020-wbtc-city-route-buses-cstc-routes/",
+    "verificationStatus": "verified_in_wbtc_register"
   },
   {
     "id": "wbtc-ac-39",
@@ -921,7 +933,9 @@ export const KOLKATA_ROUTES: BusRoute[] = [
     "initialProgress": 0.16,
     "speedPerTick": 0.012,
     "baseEtaMinutes": 5,
-    "nextHeadwayMinutes": 14
+    "nextHeadwayMinutes": 14,
+    "secondarySourceUrl": "https://transport.wb.gov.in/order-002-126-wbtc-dated-26-05-2020-wbtc-city-route-buses-cstc-routes/",
+    "verificationStatus": "verified_in_wbtc_register"
   },
   {
     "id": "wbtc-ac-40",
@@ -955,7 +969,9 @@ export const KOLKATA_ROUTES: BusRoute[] = [
     "initialProgress": 0.2,
     "speedPerTick": 0.014,
     "baseEtaMinutes": 5,
-    "nextHeadwayMinutes": 15
+    "nextHeadwayMinutes": 15,
+    "secondarySourceUrl": "https://transport.wb.gov.in/order-002-126-wbtc-dated-26-05-2020-wbtc-city-route-buses-cstc-routes/",
+    "verificationStatus": "verified_in_wbtc_register"
   },
   {
     "id": "wbtc-e-1",
@@ -991,7 +1007,9 @@ export const KOLKATA_ROUTES: BusRoute[] = [
     "initialProgress": 0.25,
     "speedPerTick": 0.014,
     "baseEtaMinutes": 4,
-    "nextHeadwayMinutes": 10
+    "nextHeadwayMinutes": 10,
+    "secondarySourceUrl": "https://transport.wb.gov.in/order-002-126-wbtc-dated-26-05-2020-wbtc-city-route-buses-cstc-routes/",
+    "verificationStatus": "verified_in_wbtc_register"
   },
   {
     "id": "wbtc-e-4",
@@ -1024,7 +1042,9 @@ export const KOLKATA_ROUTES: BusRoute[] = [
     "initialProgress": 0.2,
     "speedPerTick": 0.015,
     "baseEtaMinutes": 5,
-    "nextHeadwayMinutes": 12
+    "nextHeadwayMinutes": 12,
+    "secondarySourceUrl": "https://transport.wb.gov.in/order-002-126-wbtc-dated-26-05-2020-wbtc-city-route-buses-cstc-routes/",
+    "verificationStatus": "verified_in_wbtc_register"
   },
   {
     "id": "wbtc-s-2",
@@ -1059,7 +1079,44 @@ export const KOLKATA_ROUTES: BusRoute[] = [
     "initialProgress": 0.22,
     "speedPerTick": 0.014,
     "baseEtaMinutes": 5,
-    "nextHeadwayMinutes": 12
+    "nextHeadwayMinutes": 12,
+    "secondarySourceUrl": "https://transport.wb.gov.in/order-002-126-wbtc-dated-26-05-2020-wbtc-city-route-buses-cstc-routes/",
+    "verificationStatus": "verified_in_wbtc_register"
+  },
+  {
+    "id": "wbtc-ac-30",
+    "busNumber": "AC-30",
+    "name": "Lake Town (Jaya Cinema) \u2014 Howrah Station",
+    "category": "AC",
+    "operator": "West Bengal Transport Corporation (WBTC)",
+    "originTerminal": "Lake Town (Jaya Cinema)",
+    "destinationTerminal": "Howrah Station",
+    "direction": "Bidirectional (Published Register)",
+    "depot": "Unverified (not listed in WBTC intra-city register)",
+    "operatingStatus": "published_in_register",
+    "liveStatusVerified": false,
+    "sourceUrl": "https://wbtconline.in/assets/pdf/INTRA_CITY_RTS_Latest-small.pdf",
+    "secondarySourceUrl": "https://transport.wb.gov.in/order-002-126-wbtc-dated-26-05-2020-wbtc-city-route-buses-cstc-routes/",
+    "verificationStatus": "verified_in_wbtc_register",
+    "verifiedDate": "2026-12-13",
+    "fareInr": null,
+    "occupancy": null,
+    "occupancyPercent": null,
+    "vehicleReg": null,
+    "stopIds": [
+      "lake-town",
+      "ultadanga",
+      "kankurgachi",
+      "manicktala",
+      "girish-park",
+      "mg-road",
+      "barabazar",
+      "howrah-station"
+    ],
+    "initialProgress": 0.2,
+    "speedPerTick": 0.014,
+    "baseEtaMinutes": 5,
+    "nextHeadwayMinutes": 15
   }
 ];
 
